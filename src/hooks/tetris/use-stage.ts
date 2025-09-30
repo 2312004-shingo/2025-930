@@ -42,6 +42,9 @@ export const useStage = (player: Player, resetPlayer: () => void) => {
       });
 
       if (player.collided) {
+        if (player.pos.y < 1) {
+          return sweepRows(newStage);
+        }
         resetPlayer();
         return sweepRows(newStage);
       }

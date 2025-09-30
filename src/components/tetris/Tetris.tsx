@@ -64,17 +64,37 @@ const Tetris: React.FC = () => {
     setDropTime(null);
     drop();
   };
+
+  const hardDrop = () => {
+    if (gameOver) return;
+
+    if (checkCollision(player, stage, { x: 0, y: 1 })) {
+      drop();
+      return;
+    }
+
+    let y_offset = 0;
+    while (!checkCollision(player, stage, { x: 0, y: y_offset + 1 })) {
+      y_offset += 1;
+    }
+
+    setDropTime(null);
+    updatePlayerPos({ x: 0, y: y_offset, collided: true });
+  };
   
-  const move = ({ keyCode }: { keyCode: number }) => {
+  const move = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!gameOver) {
-      if (keyCode === 37) { // Left arrow
+      if (e.keyCode === 37) { // Left arrow
         movePlayer(-1);
-      } else if (keyCode === 39) { // Right arrow
+      } else if (e.keyCode === 39) { // Right arrow
         movePlayer(1);
-      } else if (keyCode === 40) { // Down arrow
+      } else if (e.keyCode === 40) { // Down arrow
         dropPlayer();
-      } else if (keyCode === 38) { // Up arrow (rotate)
+      } else if (e.keyCode === 38) { // Up arrow (rotate)
         playerRotate(stage, 1);
+      } else if (e.keyCode === 32) { // Space
+        e.preventDefault();
+        hardDrop();
       }
     }
   };
@@ -88,7 +108,7 @@ const Tetris: React.FC = () => {
       className="w-full h-full bg-background p-4 rounded-lg shadow-2xl"
       role="button"
       tabIndex={0}
-      onKeyDown={e => move(e)}
+      onKeyDown={move}
       onKeyUp={keyUp}
     >
         <div className="flex gap-8">
