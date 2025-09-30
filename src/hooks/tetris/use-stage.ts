@@ -29,10 +29,14 @@ export const useStage = (player: Player, resetPlayer: () => void) => {
       player.tetromino.forEach((row, y) => {
         row.forEach((value, x) => {
           if (value !== 0) {
-            newStage[y + player.pos.y][x + player.pos.x] = [
-              value,
-              `${player.collided ? 'merged' : 'clear'}`,
-            ];
+            const stageY = y + player.pos.y;
+            const stageX = x + player.pos.x;
+            if (newStage[stageY] && newStage[stageY][stageX]) {
+              newStage[stageY][stageX] = [
+                value,
+                `${player.collided ? 'merged' : 'clear'}`,
+              ];
+            }
           }
         });
       });
